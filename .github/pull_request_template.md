@@ -5,6 +5,7 @@
 ## Checklist
 
 - [ ] It changes one component folder (or `src/icons/` or `src/internal/`) only
+- [ ] The branch is named `type/part-what`, such as `fix/dialog-focus-return`
 - [ ] No new package, no install script, nothing in `.github/` or `scripts/`
 - [ ] `npm run typecheck` passes
 - [ ] Works with the keyboard, and with `prefers-reduced-motion: reduce`

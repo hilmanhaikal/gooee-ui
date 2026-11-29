@@ -5,6 +5,7 @@ This repo is the free part of Gooee UI, under the MIT licence. Issues and pull r
 ## How a pull request gets in
 
 1. Fork this repo, change one component (or `src/icons/` or `src/internal/`), and open a pull request. The template has a short checklist.
+   Name the branch `type/part-what`, in lowercase with dashes: `fix/dialog-focus-return`, `feat/date-picker-range`, `docs/switch-wording`, `test/slider-keyboard` or `chore/update-playwright`.
 2. A check runs: the guard (only component code and docs may change, no new packages, no install scripts, and new lines are scanned for code a UI part never needs, such as network calls, stored data or eval), then the type check. Your first pull request waits for the owner to start the check.
 3. The owner reviews every line. This repo is copied from a private source on each release, so an accepted change is applied there with you kept as the author.
 4. On the next release your change ships, the repo is updated, and the pull request is closed as merged with a thank-you and the version number.
@@ -18,6 +19,10 @@ To check a change: `npm install`, then `npm run typecheck`. To try a component i
 ## Security
 
 Never put a security problem in a public issue. Report it privately: see SECURITY.md.
+
+## Code of conduct
+
+Be kind, and keep it about the work. See CODE_OF_CONDUCT.md.
 
 ## Rules for new components
 
