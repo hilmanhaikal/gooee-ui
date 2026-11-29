@@ -71,7 +71,7 @@
   height: var(--gooee-hit-min);
   padding: 0;
   border: var(--gooee-line) solid var(--gooee-color-scrim-hover);
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control);
   background: transparent;
   color: var(--gooee-color-scrim-fg);
   font-size: var(--gooee-icon-lg);

@@ -33,7 +33,8 @@
   --edge: var(--gooee-line);
   padding: calc(var(--gooee-space-4) - var(--edge)) calc(var(--gooee-space-5) - var(--edge));
   border: var(--edge) solid var(--gooee-color-border-strong);
-  border-radius: var(--gooee-radius-md);
+  /* Capped, so a pill corner on a tall box stays a soft corner. */
+  border-radius: min(var(--gooee-radius-control), var(--gooee-radius-panel));
   background: var(--gooee-color-surface);
   font-size: var(--gooee-text-input);
   line-height: var(--gooee-leading-normal);

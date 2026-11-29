@@ -8,22 +8,16 @@ import { easing, motionMs, prefersReducedMotion } from '../motion'
 
 let running: ViewTransition | null = null
 
-// The radius whose circle covers `share` of the screen, by halving, counted on a coarse grid.
-function radiusFor(share: number, x: number, y: number, reach: number) {
-  if (share >= 1) return reach
+// Count the grid once and sort it: each step is a look-up. A search held up the first frame.
+function radii(x: number, y: number, reach: number, steps: number) {
   const cols = 48, rows = 32
-  const covered = (r: number) => {
-    let n = 0
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) if (Math.hypot(((i + 0.5) * innerWidth) / cols - x, ((j + 0.5) * innerHeight) / rows - y) <= r) n++
-    return n / (cols * rows)
-  }
-  let lo = 0, hi = reach
-  for (let k = 0; k < 18; k++) {
-    const m = (lo + hi) / 2
-    if (covered(m) < share) lo = m
-    else hi = m
-  }
-  return hi
+  const d: number[] = []
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) d.push(Math.hypot(((i + 0.5) * innerWidth) / cols - x, ((j + 0.5) * innerHeight) / rows - y))
+  d.sort((a, b) => a - b)
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const share = 1 - (1 - i / steps) ** 2
+    return share >= 1 ? reach : d[Math.min(d.length - 1, Math.max(0, Math.ceil(share * d.length) - 1))]
+  })
 }
 
 /**
@@ -54,7 +48,7 @@ export function themeReveal(origin: Element | null, applyNow: () => void | Promi
     // the radius squared, so each step's radius is solved for its share; linear in between.
     () =>
       root.animate(
-        { clipPath: Array.from({ length: 21 }, (_, i) => `circle(${radiusFor(1 - (1 - i / 20) ** 2, x, y, reach)}px at ${x}px ${y}px)`) },
+        { clipPath: radii(x, y, reach, 20).map((r) => `circle(${r}px at ${x}px ${y}px)`) },
         { duration: ms, easing: 'linear', pseudoElement: '::view-transition-new(root)' },
       ),
     () => {},

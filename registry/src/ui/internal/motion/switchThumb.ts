@@ -3,7 +3,7 @@ import { frames, morphEase, motionFor } from './liquidMatter'
 
 // The front edge moves over this share of the time; the back edge starts the rest of the way in.
 const LEAD = 0.75
-// The longest the thumb gets, as a share of its round size.
+// The longest the thumb gets, as a share of its resting size.
 const STRETCH = 1.4
 
 type El = HTMLElement | (() => HTMLElement | null)
@@ -43,6 +43,7 @@ export function createSwitchThumb(target: El, checked: boolean) {
     const s = getComputedStyle(track)
     const line = parseFloat(s.borderLeftWidth) || 0
     const pad = parseFloat(s.getPropertyValue('--pad')) || 0
+    const corner = parseFloat(s.borderTopLeftRadius) || 0
     const size = thumb.offsetHeight
     const rest = thumb.offsetLeft
     const offX = rest
@@ -75,7 +76,8 @@ export function createSwitchThumb(target: El, checked: boolean) {
         const p = Math.min(1, Math.max(0, ((live.a + live.b) / 2 - offX - size / 2) / (onX - offX)))
         const side = (pad + line) * (1 - p)
         const right = outer - live.b - line + line * (1 - p) - pad * p
-        track.style.setProperty('--fill', `inset(${side}px ${Math.max(0, right)}px ${side}px ${side}px round var(--gooee-radius-full))`)
+        // The fill's corner follows its inset: the thumb's corner at the dot, the track's at the edge.
+        track.style.setProperty('--fill', `inset(${side}px ${Math.max(0, right)}px ${side}px ${side}px round ${Math.max(0, corner - side)}px)`)
       },
       end,
     )

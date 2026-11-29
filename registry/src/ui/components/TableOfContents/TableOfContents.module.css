@@ -61,7 +61,7 @@
 
 .link:focus-visible { outline: none; box-shadow: var(--gooee-focus-ring); }
 
-/* Each section's frame: open ahead, filled once read, ringed where the reader is. */
+/* Child combinators keep a group's status off its sub-sections' rows. */
 .node {
   position: relative;
   z-index: 1;
@@ -78,15 +78,43 @@
     box-shadow var(--gooee-motion-base) var(--gooee-ease-morph);
 }
 
-[data-status="read"] .node { border-color: var(--gooee-color-fg-subtle); background: var(--gooee-color-fg-subtle); }
+[data-status="read"] > .link > .node { border-color: var(--gooee-color-fg-subtle); background: var(--gooee-color-fg-subtle); }
 
-[data-status="here"] .link { color: var(--gooee-color-fg); font-weight: var(--gooee-weight-medium); }
+[data-status="here"] > .link { color: var(--gooee-color-fg); font-weight: var(--gooee-weight-medium); }
 
-[data-status="here"] .node {
+[data-status="here"] > .link > .node {
   border-color: var(--gooee-color-fg);
   background: var(--gooee-color-fg);
   box-shadow: 0 0 0 var(--gooee-space-1) var(--gooee-color-bg), 0 0 0 calc(var(--gooee-space-1) + var(--gooee-line-thick)) var(--gooee-color-fg);
 }
+
+.group {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--gooee-motion-morph) var(--gooee-ease-morph);
+}
+
+.group[data-open] { grid-template-rows: 1fr; }
+
+.sublist {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0;
+  transition: opacity var(--gooee-motion-base) var(--gooee-ease-morph);
+}
+
+.group[data-open] .sublist { opacity: 1; }
+
+.sub .node {
+  width: var(--gooee-space-3);
+  height: var(--gooee-space-3);
+  margin-inline: calc((var(--gooee-space-4) - var(--gooee-space-3)) / 2);
+}
+
+.subLabel { margin-inline-start: var(--gooee-space-3); }
 
 .toTop {
   display: inline-flex;

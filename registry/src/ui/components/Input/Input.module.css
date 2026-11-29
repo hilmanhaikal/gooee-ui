@@ -18,8 +18,16 @@
   color: var(--gooee-color-fg-muted);
 }
 
+/* --size-h is the height for a mouse; on touch --h grows to 44px. A button inside sits
+   --gooee-space-2 in from each edge, so it takes its size and corner from --field-inner. */
 .field {
-  --h: var(--gooee-hit-min);
+  --size-h: var(--gooee-control-h-md);
+  --h: var(--size-h);
+  --corner: var(--gooee-radius-control);
+  --field-pad: var(--gooee-space-5);
+  --field-inner: min(calc(var(--h) - var(--gooee-space-2) * 2), calc(var(--gooee-hit-min) - var(--gooee-space-2) * 2));
+  --field-inner-corner: max(0px, calc(var(--corner) - var(--gooee-space-2)));
+  --field-inner-end: calc(var(--gooee-space-2) - var(--field-pad));
   position: relative;
   display: flex;
   align-items: center;
@@ -27,9 +35,9 @@
   min-height: var(--h);
   /* The line's width lives in --edge, so the padding takes it back and the words never move when it thickens. */
   --edge: var(--gooee-line);
-  padding: 0 calc(var(--gooee-space-5) - var(--edge));
+  padding: 0 calc(var(--field-pad) - var(--edge));
   border: var(--edge) solid var(--gooee-color-border-strong);
-  border-radius: var(--gooee-radius-md);
+  border-radius: var(--corner);
   background: var(--gooee-color-surface);
   cursor: text;
   --gooee-flow-edge: var(--gooee-color-fg);
@@ -39,13 +47,13 @@
     background-color var(--gooee-motion-fast) var(--gooee-ease-morph);
 }
 
-.sm { --h: var(--gooee-control-h-sm); gap: var(--gooee-space-2); padding: 0 calc(var(--gooee-space-4) - var(--edge)); }
-.lg { --h: var(--gooee-control-h-lg); }
-.floating { --h: var(--gooee-field-h-floating); }
+.sm { --size-h: var(--gooee-control-h-sm); --corner: var(--gooee-radius-control-sm); --field-pad: var(--gooee-space-4); gap: var(--gooee-space-2); }
+.lg { --size-h: var(--gooee-control-h-lg); --corner: var(--gooee-radius-control-lg); }
+.floating { --size-h: var(--gooee-field-h-floating); }
 
 /* On touch the input reaches over the field border, so the whole 44px box is the input's own target. */
 @media (pointer: coarse) {
-  .field { min-height: max(var(--h), var(--gooee-hit-min)); }
+  .field { --h: max(var(--size-h), var(--gooee-hit-min)); }
   .control { margin-block: calc(var(--gooee-line) * -1); }
   .field[data-invalid] .control { margin-block: calc(var(--gooee-line-thick) * -1); }
 }

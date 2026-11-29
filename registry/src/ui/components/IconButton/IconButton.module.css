@@ -2,6 +2,7 @@
 @layer gooee.components {
 .root {
   --s: var(--gooee-control-h-md);
+  --corner: var(--gooee-radius-control);
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -10,7 +11,7 @@
   height: var(--s);
   padding: 0;
   border: var(--gooee-line) solid transparent;
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--corner);
   background: transparent;
   color: var(--gooee-color-fg);
   cursor: pointer;
@@ -44,8 +45,8 @@
   .ghost:is(.root + .root, :has(+ .root)) { min-inline-size: var(--gooee-hit-min); }
 }
 
-.sm { --s: var(--gooee-control-h-sm); }
-.lg { --s: var(--gooee-control-h-lg); }
+.sm { --s: var(--gooee-control-h-sm); --corner: var(--gooee-radius-control-sm); }
+.lg { --s: var(--gooee-control-h-lg); --corner: var(--gooee-radius-control-lg); }
 
 .icon {
   display: inline-flex;

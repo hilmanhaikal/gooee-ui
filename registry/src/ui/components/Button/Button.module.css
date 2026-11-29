@@ -2,6 +2,7 @@
 @layer gooee.components {
 .root {
   --h: var(--gooee-control-h-md);
+  --corner: var(--gooee-radius-control);
   position: relative;
   display: inline-grid;
   /* Its own width in a column layout too; fullWidth (.full) still fills the row. */
@@ -14,9 +15,9 @@
   --bg: transparent;
   --line: transparent;
   border: var(--gooee-line) solid var(--line);
-  border-radius: var(--gooee-radius-control);
+  border-radius: var(--corner);
   background: var(--bg);
-  font-size: var(--gooee-text-md);
+  font-size: var(--gooee-text-sm);
   font-weight: var(--gooee-weight-medium);
   line-height: var(--gooee-leading-none);
   text-decoration: none;
@@ -93,8 +94,8 @@
   cursor: progress;
 }
 
-.sm { --h: var(--gooee-control-h-sm); padding: 0 calc(var(--gooee-control-pad-sm) - var(--gooee-line)); font-size: var(--gooee-text-sm); }
-.lg { --h: var(--gooee-control-h-lg); padding: 0 calc(var(--gooee-control-pad-lg) - var(--gooee-line)); font-size: var(--gooee-text-lg); }
+.sm { --h: var(--gooee-control-h-sm); padding: 0 calc(var(--gooee-control-pad-sm) - var(--gooee-line)); --corner: var(--gooee-radius-control-sm); }
+.lg { --h: var(--gooee-control-h-lg); padding: 0 calc(var(--gooee-control-pad-lg) - var(--gooee-line)); --corner: var(--gooee-radius-control-lg); }
 .full { display: grid; width: 100%; }
 
 .primary {

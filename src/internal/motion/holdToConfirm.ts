@@ -28,7 +28,8 @@ export function bud(row: HTMLElement, shell: HTMLElement, x: HTMLElement, way: '
   const box = (el: HTMLElement): Box => {
     const r = el.getBoundingClientRect(),
       o = row.getBoundingClientRect()
-    return { cx: r.left - o.left + r.width / 2, cy: r.top - o.top + r.height / 2, hw: r.width / 2, hh: r.height / 2, r: r.height / 2 }
+    const corner = Math.min(r.height / 2, parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0)
+    return { cx: r.left - o.left + r.width / 2, cy: r.top - o.top + r.height / 2, hw: r.width / 2, hh: r.height / 2, r: corner }
   }
   const O = box(shell)
   const look = getComputedStyle(x)
@@ -81,16 +82,16 @@ export function bud(row: HTMLElement, shell: HTMLElement, x: HTMLElement, way: '
   }
 }
 
-// The pill's outline as one closed path that starts on the bottom edge at x and runs left first. The
-// line is drawn at both ends of the path at once, so it burns out both ways from x and meets opposite.
-export function outline(w: number, h: number, inset: number, x: number) {
-  const r = h / 2 - inset
+// The button's outline, corner `corner`, as one closed path that starts on the bottom edge at x and runs
+// left first. The line is drawn at both ends of the path at once, so it burns out both ways from x and meets opposite.
+export function outline(w: number, h: number, inset: number, x: number, corner: number) {
+  const r = Math.max(0, Math.min(corner, h / 2) - inset)
   const t = inset
   const b = h - inset
-  const l = h / 2
-  const rr = w - h / 2
-  const px = Math.max(l, Math.min(rr, x))
-  return `M${px},${b} H${l} A${r},${r} 0 0 1 ${l},${t} H${rr} A${r},${r} 0 0 1 ${rr},${b} Z`
+  const ll = inset
+  const rr = w - inset
+  const px = Math.max(ll + r, Math.min(rr - r, x))
+  return `M${px},${b} H${ll + r} A${r},${r} 0 0 1 ${ll},${b - r} V${t + r} A${r},${r} 0 0 1 ${ll + r},${t} H${rr - r} A${r},${r} 0 0 1 ${rr},${t + r} V${b - r} A${r},${r} 0 0 1 ${rr - r},${b} Z`
 }
 
 export const cssMs = (el: Element | null, name: string, fallback: number) => {

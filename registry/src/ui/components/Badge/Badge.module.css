@@ -9,7 +9,7 @@
   height: var(--gooee-badge-h, 24px);
   padding: 0 calc(var(--gooee-space-3) - var(--gooee-line));
   border: var(--gooee-line) solid transparent;
-  border-radius: var(--gooee-radius-full);
+  border-radius: max(0px, calc(var(--gooee-radius-control-sm) - var(--gooee-space-2)));
   font-size: var(--gooee-text-xs);
   font-weight: var(--gooee-weight-medium);
   line-height: var(--gooee-leading-none);

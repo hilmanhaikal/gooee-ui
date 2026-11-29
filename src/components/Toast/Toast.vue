@@ -132,6 +132,7 @@ const onFocusOut = (e: FocusEvent) => !(e.currentTarget as HTMLElement).contains
       :class="styles.viewport"
       data-slot="toast-viewport"
       data-gooee-layer-ignore=""
+      :data-expanded="expanded || undefined"
       :aria-label="label"
       :style="{ height: `${stack.height}px`, '--front-h': `${stack.frontHeight}px` }"
       @pointerenter="(e: PointerEvent) => e.pointerType === 'mouse' && (expanded = true)"

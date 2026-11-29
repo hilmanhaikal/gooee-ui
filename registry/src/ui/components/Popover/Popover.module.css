@@ -57,7 +57,7 @@
   height: var(--gooee-control-h-sm);
   padding: 0;
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control);
   background: transparent;
   color: var(--gooee-color-fg-muted);
   font-size: var(--gooee-icon-md);

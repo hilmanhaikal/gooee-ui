@@ -43,13 +43,14 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--gooee-space-3);
-  min-height: var(--gooee-hit-min);
+  min-height: var(--gooee-control-h-md);
   /* The line's width lives in --edge, so the padding takes it back and the words never move when it thickens. */
   --edge: var(--gooee-line);
   padding: 0 calc(var(--gooee-space-4) - var(--edge)) 0 calc(var(--gooee-space-5) - var(--edge));
   border: var(--edge) solid var(--gooee-color-border-strong);
-  border-radius: var(--gooee-radius-md);
+  border-radius: var(--gooee-radius-control);
   background: var(--gooee-color-surface);
+  font-size: var(--gooee-text-sm);
   position: relative;
   text-align: left;
   cursor: pointer;
@@ -64,6 +65,10 @@
   .trigger:hover:not(:disabled) { border-color: var(--gooee-color-fg-muted); }
 }
 .trigger:active:not(:disabled) { transform: scale(var(--gooee-press-scale)); }
+
+@media (pointer: coarse) {
+  .trigger { min-height: max(var(--gooee-control-h-md), var(--gooee-hit-min)); }
+}
 
 .trigger:focus-visible { outline: none; }
 
@@ -113,7 +118,7 @@
 .list {
   z-index: var(--gooee-z-popover);
   max-height: min(var(--gooee-listbox-max-h), 60vh);
-  overflow-y: auto;
+  overflow: hidden auto;
   overscroll-behavior: contain;
   padding: calc(var(--gooee-space-2) - var(--gooee-line));
   border: var(--gooee-line) solid var(--gooee-color-border);

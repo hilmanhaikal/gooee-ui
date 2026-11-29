@@ -21,6 +21,9 @@
   transition: height var(--gooee-motion-slow) var(--gooee-ease-morph);
 }
 
+/* Fanned out, the whole stack holds the hover, gaps too, so a pointer between two toasts does not fold it. */
+.viewport[data-expanded] { pointer-events: auto; }
+
 @media (min-width: 600px) {
   .viewport {
     left: auto;
@@ -136,7 +139,9 @@
   font-weight: var(--gooee-weight-medium);
   cursor: pointer;
   position: relative;
-  transition: background-color var(--gooee-motion-fast) var(--gooee-ease-morph);
+  transition:
+    background-color var(--gooee-motion-fast) var(--gooee-ease-morph),
+    opacity var(--gooee-motion-base) var(--gooee-ease-morph);
 }
 
 .action::after {
@@ -160,12 +165,14 @@
   height: var(--gooee-control-h-sm);
   padding: 0;
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control);
   background: transparent;
   color: var(--gooee-color-fg-muted);
   font-size: var(--gooee-icon-md);
   cursor: pointer;
-  transition: background-color var(--gooee-motion-fast) var(--gooee-ease-morph);
+  transition:
+    background-color var(--gooee-motion-fast) var(--gooee-ease-morph),
+    opacity var(--gooee-motion-base) var(--gooee-ease-morph);
 }
 
 /* Looks 32px, keeps a 44px touch area. */

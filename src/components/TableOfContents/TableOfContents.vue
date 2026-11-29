@@ -10,10 +10,12 @@ export type TocItem = {
   /** The id of the heading on the page. */
   id: string
   label: string
+  /** Sub-sections under this heading. They open while the reader is inside this section and fold away after. */
+  items?: TocItem[]
 }
 
 const { items, title = 'On this page', backToTop = false } = defineProps<{
-  /** The sections, in page order: each heading's id and the text to show for it. */
+  /** The sections, in page order: each heading's id and the text to show for it, with any sub-sections in `items`. */
   items: TocItem[]
   /** Heading above the list, also the nav's name. */
   title?: string
@@ -22,7 +24,13 @@ const { items, title = 'On this page', backToTop = false } = defineProps<{
 }>()
 
 const active = ref(items[0]?.id)
-const at = computed(() => Math.max(0, items.findIndex((t) => t.id === active.value)))
+const flat = computed(() => items.flatMap((t) => [t, ...(t.items ?? [])]))
+const at = computed(() => Math.max(0, flat.value.findIndex((t) => t.id === active.value)))
+const status = (id: string) => {
+  const n = flat.value.findIndex((t) => t.id === id)
+  return n < at.value ? 'read' : n === at.value ? 'here' : 'ahead'
+}
+const isOpen = (t: TocItem) => active.value === t.id || !!t.items?.some((c) => c.id === active.value)
 
 // The section being read is the last heading past the top third of the screen.
 let headings: HTMLElement[] = []
@@ -35,7 +43,7 @@ const update = () => {
   active.value = atBottom ? headings[headings.length - 1]?.id : current
 }
 const find = () => {
-  headings = items.map((t) => document.getElementById(t.id)).filter((h): h is HTMLElement => !!h)
+  headings = flat.value.map((t) => document.getElementById(t.id)).filter((h): h is HTMLElement => !!h)
   update()
 }
 onMounted(() => {
@@ -74,10 +82,20 @@ const toTop = (e: MouseEvent) => {
   <nav :class="styles.root" data-slot="table-of-contents" :aria-label="title">
     <p :class="styles.title" data-slot="table-of-contents-title">{{ title }}</p>
     <ol :class="styles.list" data-slot="table-of-contents-list">
-      <li v-for="(t, n) in items" :key="t.id" data-slot="table-of-contents-item" :data-status="n < at ? 'read' : n === at ? 'here' : 'ahead'">
+      <li v-for="t in items" :key="t.id" data-slot="table-of-contents-item" :data-status="status(t.id)">
         <a :href="`#${t.id}`" :class="styles.link" data-slot="table-of-contents-link" :aria-current="active === t.id ? 'location' : undefined" @click="go($event, t.id)">
           <span :class="styles.node" data-slot="table-of-contents-node" aria-hidden="true" />{{ t.label }}</a
         >
+        <div v-if="t.items?.length" :class="styles.group" data-slot="table-of-contents-group" :data-open="isOpen(t) || undefined">
+          <!-- Folded, its links leave the tab order; choosing the group's heading opens it. -->
+          <ol :class="styles.sublist" data-slot="table-of-contents-sublist" :inert="!isOpen(t)">
+            <li v-for="c in t.items" :key="c.id" :class="styles.sub" data-slot="table-of-contents-item" :data-status="status(c.id)">
+              <a :href="`#${c.id}`" :class="styles.link" data-slot="table-of-contents-link" :aria-current="active === c.id ? 'location' : undefined" @click="go($event, c.id)">
+                <span :class="styles.node" data-slot="table-of-contents-node" aria-hidden="true" /><span :class="styles.subLabel">{{ c.label }}</span></a
+              >
+            </li>
+          </ol>
+        </div>
       </li>
     </ol>
     <a v-if="backToTop && at > 0" href="#" :class="styles.toTop" data-slot="table-of-contents-to-top" @click="toTop">

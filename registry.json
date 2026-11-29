@@ -162,7 +162,7 @@
       "name": "alert-dialog",
       "type": "registry:item",
       "title": "AlertDialog",
-      "description": "Asks one question before an action that cannot be taken back. Focus starts on Cancel, and a tap outside never closes it. On phones it is a bottom sheet with no handle, so only a choice closes it.",
+      "description": "Asks one question before an action that cannot be taken back. Focus starts on Cancel, and a tap outside never closes it. On phones it is a bottom sheet.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -579,7 +579,7 @@
       "name": "button",
       "type": "registry:item",
       "title": "Button",
-      "description": "A pill button with four variants, a soft edge that dents where you press, leans toward a nearby mouse and sends one small wave round when let go, and a loading state that morphs the label into a spinner.",
+      "description": "A button with four variants and a loading state. The label morphs into a spinner while it loads.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -783,7 +783,7 @@
       "name": "checkbox",
       "type": "registry:item",
       "title": "Checkbox",
-      "description": "A native checkbox that fills like a cup from the side you tap, then draws its tick. Clearing it drains it. Supports the mixed state.",
+      "description": "A native checkbox that fills from the side you tap, then draws its tick. It supports the mixed state.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -879,7 +879,7 @@
       "name": "checkbox-group",
       "type": "registry:item",
       "title": "CheckboxGroup",
-      "description": "Checkboxes in a fieldset that share one list of values, with a legend, a description and one error for the group.",
+      "description": "Checkboxes in a fieldset that share one list of values. It has a legend, a description and one error for the group.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -1031,7 +1031,7 @@
       "name": "code-block",
       "type": "registry:item",
       "title": "CodeBlock",
-      "description": "Code with light colouring for TSX, HTML, CSS and shell, a title row and a copy button. Line numbers on request.",
+      "description": "Code with light colouring and a copy button. It handles TSX, HTML, CSS and shell, with an optional title row and line numbers.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -1183,7 +1183,7 @@
       "name": "container",
       "type": "registry:item",
       "title": "Container",
-      "description": "Holds page content at a readable width, centred, with side padding that clears the notch on a phone.",
+      "description": "Holds page content at a readable, centred width. Side padding clears the notch on a phone.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -1305,7 +1305,7 @@
       "name": "dial",
       "type": "registry:item",
       "title": "Dial",
-      "description": "Turn a round dial to set a value. It follows the hand, and a let-go glides onto the nearest step. Strong marks stand out on the scale. Three looks share one API: a knob with its scale printed on it, a solid knob with a few named levels, and the rim of a large dial you swipe sideways.",
+      "description": "A round dial you turn to set a value. It glides onto the nearest step. Three looks share one API: a scaled knob, a solid knob and a large dial rim.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -1386,7 +1386,7 @@
       "name": "dialog",
       "type": "registry:item",
       "title": "Dialog",
-      "description": "A modal that grows out of the button that opened it and folds back into it. On phones it is a bottom sheet with full-width actions: it rises from the bottom edge, or grows out of a button it covers, and you can pull it down by its handle to close it.",
+      "description": "A modal that grows out of the button that opened it and folds back into it. On phones it is a bottom sheet you can pull down by its handle.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -1725,7 +1725,7 @@
       "name": "fab",
       "type": "registry:item",
       "title": "Fab",
-      "description": "One main action floating in the thumb zone. Extended, its label pours away into the icon as the page scrolls down. With actions, a tap pours a short stack of them up out of the button.",
+      "description": "A floating action button in the thumb zone. Extended, its label folds into the icon as the page scrolls down. With actions, a tap opens a short stack of them.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -1786,7 +1786,7 @@
       "name": "fieldset",
       "type": "registry:item",
       "title": "Fieldset",
-      "description": "A real fieldset and legend that name a set of fields, with an optional description and one error for the set.",
+      "description": "A real fieldset and legend that name a set of fields. It has an optional description and one error for the set.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -1842,7 +1842,7 @@
       "name": "form",
       "type": "registry:item",
       "title": "Form",
-      "description": "A real form that gives every Gooee field its errors by name, shows the browser's own checks in the fields' style, and works with React 19 actions.",
+      "description": "A real form that gives every Gooee field its errors by name. It shows the browser's own checks in the fields' style and works with React 19 actions.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -1985,7 +1985,7 @@
       "name": "hold-to-confirm",
       "type": "registry:item",
       "title": "HoldToConfirm",
-      "description": "Press and hold to run a risky action. A line burns along the button's own edge, out both ways from your finger, and the action runs when the ends meet. Let go early and it runs back. One tap or key press opens a confirm step instead: the button turns red, a cancel button buds out beside it, and pressing the button again runs it.",
+      "description": "A button you press and hold to run a risky action. Let go early and it runs back. One tap or key press opens a confirm step instead.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -2056,7 +2056,7 @@
       "name": "icon-button",
       "type": "registry:item",
       "title": "IconButton",
-      "description": "A round button for a single icon. The label prop is required and becomes the accessible name.",
+      "description": "A square button for a single icon. The label prop is required and becomes the accessible name.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -2092,7 +2092,7 @@
       "name": "image",
       "type": "registry:item",
       "title": "Image",
-      "description": "An image that keeps its space, loads from a blurred placeholder into focus, and shows a calm fallback when it fails.",
+      "description": "An image that keeps its space and loads from a blurred placeholder. It shows a calm fallback when it fails.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -2193,7 +2193,7 @@
       "name": "image-cropper",
       "type": "registry:item",
       "title": "ImageCropper",
-      "description": "Crop and zoom one photo inside a fixed frame. Drag to move it, pinch or scroll to zoom. It gives back the crop in pixels of the original photo, ready for a canvas.",
+      "description": "Crop and zoom one photo inside a fixed frame. Drag to move it, pinch or scroll to zoom. It returns the crop in pixels of the original photo.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -2324,7 +2324,7 @@
       "name": "input",
       "type": "registry:item",
       "title": "Input",
-      "description": "A text field with a top or floating label. On focus a dark edge flows both ways round it from where you click and meets on the far side. Help and error text slide in below it.",
+      "description": "A text field with a top or floating label. Help and error text slide in below it.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -2415,7 +2415,7 @@
       "name": "input-group",
       "type": "registry:item",
       "title": "InputGroup",
-      "description": "A field with text, an icon or a button joined to either side, inside one border and one focus ring.",
+      "description": "A field with text, an icon or a button joined to its side. It shares one border and one focus ring.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -2527,7 +2527,7 @@
       "name": "lightbox",
       "type": "registry:item",
       "title": "Lightbox",
-      "description": "Open a photo large. It zooms out of its thumbnail, swipes or arrows to the next one, and shrinks back on close. A flick is enough to change photo or close, and a short drag glides back.",
+      "description": "A viewer that opens a photo large from its thumbnail. Swipe or use arrows to change photo. It shrinks back on close.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -2693,7 +2693,7 @@
       "name": "link",
       "type": "registry:item",
       "title": "Link",
-      "description": "A text link with a quiet resting underline and a solid one that sweeps in on hover.",
+      "description": "A text link with a quiet underline that turns solid on hover.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -2739,7 +2739,7 @@
       "name": "live-pill",
       "type": "registry:item",
       "title": "LivePill",
-      "description": "A small status pill for something live, such as a download, a delivery or a timer. Tap it and its surface grows into a card from its own spot. With progress, a ring leads the pill, as uploads show it across the web; open, the ring grows with the percent inside and the card's words beside it. Done closes the ring into a tick, stopped turns it red. News can open it by itself.",
+      "description": "A small status pill for something live, such as a download or a timer. Tap it and it grows into a card. With progress, a ring leads the pill.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -2851,7 +2851,7 @@
       "name": "morph-button",
       "type": "registry:item",
       "title": "MorphButton",
-      "description": "A button that grows into its own panel from where it sits. The label stays on the same spot and becomes the panel's title, and nothing on the page moves. It folds back into the button when it closes.",
+      "description": "A button that grows into its own panel from where it sits. The label becomes the panel's title. It folds back into the button when it closes.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -2932,7 +2932,7 @@
       "name": "notification-inbox",
       "type": "registry:item",
       "title": "NotificationInbox",
-      "description": "Notifications with unread state, mark one or all as read, All and Unread tabs and a calm empty state. NotificationBell opens it from a Popover.",
+      "description": "A list of notifications with unread state and All and Unread tabs. You can mark one or all as read. NotificationBell opens it from a Popover.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -3204,7 +3204,7 @@
       "name": "pagination",
       "type": "registry:item",
       "title": "Pagination",
-      "description": "Page numbers with a pill that glides to the current page, or a compact Page 5 of 12 whose number opens a Go to page field.",
+      "description": "Page numbers with a highlight that glides to the current page. A compact form shows Page 5 of 12, whose number opens a Go to page field.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -3416,7 +3416,7 @@
       "name": "picker-wheel",
       "type": "registry:item",
       "title": "PickerWheel",
-      "description": "A 3D wheel for any list, in one column or several, as phones pick a time. It follows the hand, and a let-go glides onto a row. Strong rows stand out, and Page Up and Page Down jump to them. TimeWheel and DateWheel set it up for a time, and for a date with each month's real length.",
+      "description": "A 3D wheel for any list, in one or more columns. TimeWheel and DateWheel set it up for a time or a date. A let-go glides onto a row.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -3608,7 +3608,7 @@
       "name": "progress-bar",
       "type": "registry:item",
       "title": "ProgressBar",
-      "description": "Determinate bars glide to their value; indeterminate bars sweep while the length is unknown.",
+      "description": "A progress bar, either determinate or indeterminate. Determinate bars glide to their value. Indeterminate bars sweep.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -3644,7 +3644,7 @@
       "name": "prose",
       "type": "registry:item",
       "title": "Prose",
-      "description": "Long text written elsewhere, such as Markdown or a CMS, set for reading: headings, lists, quotes, code and pictures, on a line about 68 characters long. It styles the plain HTML inside it, so nothing needs a class.",
+      "description": "Long text from Markdown or a CMS, set for reading. It styles the plain HTML inside, so nothing needs a class. Lines are about 68 characters long.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -3872,7 +3872,7 @@
       "name": "ruler-scrubber",
       "type": "registry:item",
       "title": "RulerScrubber",
-      "description": "Drag a ruler under a fixed needle to set a number, or flick it and it coasts. It follows the hand, and a let-go glides onto the nearest tick. Strong marks stand out. While it moves, the ticks near the needle lean toward it like iron filings; at rest the ruler lies flat.",
+      "description": "A ruler you drag under a fixed needle to set a number. Flick it and it coasts. A let-go glides onto the nearest tick.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -3953,7 +3953,7 @@
       "name": "scroll-area",
       "type": "registry:item",
       "title": "ScrollArea",
-      "description": "Native scrolling with a thin drawn scrollbar shaped like a drop: it stretches with scroll speed, squashes when it lands on an end, fades when idle and widens when you reach for it.",
+      "description": "Native scrolling with a thin drawn scrollbar shaped like a drop. It stretches with scroll speed and fades when idle.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -4004,7 +4004,7 @@
       "name": "search-input",
       "type": "registry:item",
       "title": "SearchInput",
-      "description": "A search field with a clear button that pops in and an optional key shortcut that presses with the real key.",
+      "description": "A search field with a clear button. An optional key shortcut presses with the real key.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -4145,7 +4145,7 @@
       "name": "segmented-control",
       "type": "registry:item",
       "title": "SegmentedControl",
-      "description": "Pick one of a few options. The pill flows to the chosen segment; on a long move its neck breaks and the rest drains after it. Labels never move.",
+      "description": "Pick one of a few options. The highlight flows to the chosen segment; on a long move its neck breaks and the rest drains after it. Labels never move.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -4422,7 +4422,7 @@
       "name": "sheet",
       "type": "registry:item",
       "title": "Sheet",
-      "description": "A bottom sheet. It follows your finger when you drag the handle, closes on a flick or a long pull, and carries on at the speed you let go with. Pulled up, it stretches. With detents it rests at low, half or full height, a flick moves it one height, and the grabber is a real control for the height.",
+      "description": "A bottom sheet you drag by its handle. It closes on a flick or a long pull. With detents it rests at low, half or full height.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -4528,7 +4528,7 @@
       "name": "skeleton",
       "type": "registry:item",
       "title": "Skeleton",
-      "description": "Grey shapes with a soft shimmer that stand in for content while it loads, or a sketch of dashed outlines for a quieter wait.",
+      "description": "Grey shapes that stand in for content while it loads. They shimmer softly, or show dashed outlines for a quieter wait.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -4564,7 +4564,7 @@
       "name": "slider",
       "type": "registry:item",
       "title": "Slider",
-      "description": "A styled native range input. The thumb grows when held and a value bubble rises above it. The thumb follows the hand. With marks, a let-go near a mark lands on it, and a click glides it to the spot.",
+      "description": "A styled native range input with a value bubble above the thumb. With marks, a let-go near a mark lands on it, and a click glides to the spot.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -4722,7 +4722,7 @@
       "name": "split-flap",
       "type": "registry:item",
       "title": "SplitFlap",
-      "description": "Letters and numbers that flip into place like a station board. Each cell runs forward through its drum, fast and then slower, and lands with no bounce. When the text gets longer or shorter, the board grows or shrinks with the liquid morph.",
+      "description": "Letters and numbers that flip into place like a station board. The board grows or shrinks when the text changes length.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -4814,7 +4814,7 @@
       "name": "swipe-deck",
       "type": "registry:item",
       "title": "SwipeDeck",
-      "description": "A stack of cards: throw the top one to either side to decide. A small ruler under the card has two throw marks, the next card rises as you pull, and the button for that side fills toward it. Undo plays the throw in reverse.",
+      "description": "A stack of cards you throw to either side to decide. The button for that side fills as you pull. Undo plays the throw in reverse.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -4880,7 +4880,7 @@
       "name": "switch",
       "type": "registry:item",
       "title": "Switch",
-      "description": "An on/off toggle. The thumb stretches across as one soft pill, front edge first, and the colour follows right behind it.",
+      "description": "An on/off toggle. The thumb stretches across as one soft shape, front edge first, and the colour follows right behind it.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -4971,7 +4971,7 @@
       "name": "table",
       "type": "registry:item",
       "title": "Table",
-      "description": "Data in rows with sortable columns, groups, a sticky header and optional selection. Rows glide to their new place after a sort, and snap into their group when it changes. On a narrow screen it scrolls sideways with the first column in place; layout=\"stack\" turns rows into cards instead.",
+      "description": "Data in rows with sortable columns, groups and optional selection. On a narrow screen it scrolls sideways, or layout=\"stack\" turns rows into cards.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -5042,7 +5042,7 @@
       "name": "table-of-contents",
       "type": "registry:item",
       "title": "TableOfContents",
-      "description": "The sections of a page as links to their headings, kept beside the text. Each section is a frame on a strip: filled once read, ringed where you are, open ahead, so it shows how far through the page you are.",
+      "description": "The sections of a page as links to their headings, kept beside the text. It shows how far through the page you are.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -5098,7 +5098,7 @@
       "name": "tabs",
       "type": "registry:item",
       "title": "Tabs",
-      "description": "Switch between views. The panel rises into the chosen tab like a folder's index tab; picking another, the rise stretches over to it and settles. The words never move.",
+      "description": "Tabs to switch between views. The panel rises into the chosen tab like a folder's index tab. The words never move.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -5235,7 +5235,7 @@
       "name": "textarea",
       "type": "registry:item",
       "title": "Textarea",
-      "description": "A multi-line field that grows smoothly with its text, up to maxRows, with an optional live count. On focus a dark edge flows round it from where you click.",
+      "description": "A multi-line field that grows with its text, up to maxRows. It has an optional live count.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -5331,7 +5331,7 @@
       "name": "theme-toggle",
       "type": "registry:item",
       "title": "ThemeToggle",
-      "description": "One button that flips between the light and dark theme: one shape morphs from the moon to the sun and back, and the new theme grows from the button in a circle. On its own it sets data-theme on the page and remembers the choice; themeScript stops a saved dark theme flashing light on load.",
+      "description": "A button that switches the light and dark theme. It sets data-theme and remembers the choice. themeScript stops a saved dark theme flashing light on load.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -5407,7 +5407,7 @@
       "name": "toast",
       "type": "registry:item",
       "title": "Toast",
-      "description": "Short messages. A drop buds out of the screen edge under the stack, breaks free and grows into the toast; a dismiss flows back into the edge. Pass origin and, when the button that sent it is within 240px, the drop buds out of the button instead. They stack, fan out on hover, and leave on their own. Throw one sideways and it flies off at the speed of your swipe.",
+      "description": "Short messages that stack and leave on their own. Pass origin and a toast grows out of a button within 240px. Throw one sideways to dismiss it.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],
@@ -5665,7 +5665,7 @@
       "name": "video-player",
       "type": "registry:item",
       "title": "VideoPlayer",
-      "description": "Quiet controls over a native video: seek, volume, captions, speed, full screen and picture in picture. The controls fade while it plays.",
+      "description": "Quiet controls over a native video. They cover seek, volume, captions, speed, full screen and picture in picture, and fade while it plays.",
       "registryDependencies": [
         "hilmanhaikal/gooee-ui/core"
       ],

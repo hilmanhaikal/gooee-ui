@@ -17,7 +17,7 @@
   display: grid;
   place-items: center;
   padding: var(--gooee-space-5);
-  overflow-y: auto;
+  overflow: hidden auto;
   pointer-events: none;
 }
 
@@ -99,7 +99,7 @@
   height: var(--gooee-control-h-sm);
   padding: 0;
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control);
   background: transparent;
   color: var(--gooee-color-fg-muted);
   font-size: var(--gooee-icon-lg);
@@ -110,7 +110,7 @@
 /* Looks 32px, keeps a 44px touch area. */
 .close::after { content: ""; position: absolute; inset: calc((var(--gooee-control-h-sm) - var(--gooee-hit-min)) / 2); border-radius: inherit; }
 
-/* Only the icon turns and presses. The button is square to the pointer even though it looks round,
+/* Only the icon turns and presses. The button is square to the pointer even though its corners are rounded,
    so turning it would move its corners out from under the pointer and make it flicker. */
 .close svg { transition: transform var(--gooee-motion-slow) var(--gooee-ease-morph); }
 
@@ -124,7 +124,7 @@
 .body {
   text-wrap: pretty;
   padding: var(--gooee-space-5) var(--gooee-space-7) 0;
-  overflow-y: auto;
+  overflow: hidden auto;
   color: var(--gooee-color-fg-muted);
   line-height: var(--gooee-leading-normal);
 }

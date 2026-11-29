@@ -2,6 +2,7 @@
 @layer gooee.components {
 .root {
   --h: var(--gooee-control-h-md);
+  --corner: var(--gooee-radius-control);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -11,10 +12,10 @@
   min-height: var(--h);
   padding: 0 calc(var(--gooee-space-6) - var(--gooee-line));
   border: var(--gooee-line) solid var(--gooee-color-border-strong);
-  border-radius: var(--gooee-radius-control);
+  border-radius: var(--corner);
   background: var(--gooee-color-surface);
   color: var(--gooee-color-fg);
-  font-size: var(--gooee-text-md);
+  font-size: var(--gooee-text-sm);
   font-weight: var(--gooee-weight-medium);
   line-height: var(--gooee-leading-none);
   white-space: nowrap;
@@ -41,13 +42,12 @@
   .root::after { inset-inline: min(0px, calc((100% - var(--gooee-hit-min)) / 2)); }
 }
 
-.sm { --h: var(--gooee-control-h-sm); padding: 0 calc(var(--gooee-space-5) - var(--gooee-line)); font-size: var(--gooee-text-sm); }
-.lg { --h: var(--gooee-control-h-lg); padding: 0 calc(var(--gooee-space-8) - var(--gooee-line)); font-size: var(--gooee-text-lg); }
+.sm { --h: var(--gooee-control-h-sm); padding: 0 calc(var(--gooee-space-5) - var(--gooee-line)); --corner: var(--gooee-radius-control-sm); }
+.lg { --h: var(--gooee-control-h-lg); padding: 0 calc(var(--gooee-space-8) - var(--gooee-line)); --corner: var(--gooee-radius-control-lg); }
 
 .iconOnly {
   width: var(--h);
   padding: 0;
-  border-radius: var(--gooee-radius-full);
 }
 
 .icon {

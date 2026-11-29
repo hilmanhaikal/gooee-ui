@@ -164,7 +164,7 @@
   min-block-size: var(--gooee-control-h-lg);
   padding: 0;
   border: var(--gooee-line) solid var(--gooee-color-border-strong);
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control);
   background: var(--gooee-color-surface);
   color: var(--gooee-color-fg);
   font: inherit;
@@ -230,7 +230,7 @@
   block-size: var(--gooee-control-h-lg);
   padding: 0;
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control);
   background: var(--gooee-color-surface-sunken);
   color: var(--gooee-color-fg);
   font-size: var(--gooee-icon-lg);

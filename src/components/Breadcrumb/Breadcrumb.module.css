@@ -53,8 +53,7 @@
   .link:hover::after { transform: scaleX(1); }
 }
 
-.link:focus-visible,
-.more:focus-visible {
+.link:focus-visible {
   outline: none;
   box-shadow: var(--gooee-focus-ring);
 }
@@ -67,7 +66,10 @@
 }
 
 .more {
+  isolation: isolate;
   justify-content: center;
+  /* Wider than the dots, so their hover shape is wider than tall and stays clear of the separators. */
+  padding-inline: var(--gooee-space-3);
   border: 0;
   background: transparent;
   font-size: inherit;
@@ -75,13 +77,30 @@
   letter-spacing: var(--gooee-tracking-wide);
 }
 
-/* The dots alone are too narrow to tap. */
+.more::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  top: 50%;
+  height: var(--gooee-control-h-sm);
+  translate: 0 -50%;
+  border-radius: var(--gooee-radius-control);
+  background: var(--gooee-color-surface-hover);
+  opacity: 0;
+  transition: opacity var(--gooee-motion-fast) var(--gooee-ease-morph);
+}
+.more:focus-visible { outline: none; }
+.more:focus-visible::before { opacity: 1; box-shadow: var(--gooee-focus-ring); }
+
 @media (pointer: coarse) {
-  .more { min-width: var(--gooee-hit-min); }
+  .more,
+  .link { min-width: var(--gooee-hit-min); justify-content: center; }
 }
 
 @media (hover: hover) {
-  .more:hover { color: var(--gooee-color-fg); background: var(--gooee-color-surface-hover); }
+  .more:hover { color: var(--gooee-color-fg); }
+  .more:hover::before { opacity: 1; }
 }
 
 .current {

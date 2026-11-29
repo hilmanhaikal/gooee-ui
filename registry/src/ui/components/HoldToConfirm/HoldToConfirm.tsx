@@ -54,7 +54,7 @@ export function HoldToConfirm({
   const cancelRef = useRef<HTMLButtonElement>(null)
   const runRef = useRef<SVGPathElement>(null)
   const [phase, setPhase] = useState<Phase>('idle')
-  const [size, setSize] = useState({ w: 0, h: 0, inset: 1 })
+  const [size, setSize] = useState({ w: 0, h: 0, inset: 1, corner: 0 })
   const [path, setPath] = useState('')
   const [keep, setKeep] = useState(false)
   const [said, setSaid] = useState('')
@@ -77,8 +77,9 @@ export function HoldToConfirm({
       const w = main.offsetWidth
       const h = main.offsetHeight
       const inset = parseFloat(getComputedStyle(root).getPropertyValue('--gooee-hold-to-confirm-stroke')) / 2 || 1
-      setSize({ w, h, inset })
-      setPath(outline(w, h, inset, w / 2))
+      const corner = parseFloat(getComputedStyle(main).borderTopLeftRadius) || 0
+      setSize({ w, h, inset, corner })
+      setPath(outline(w, h, inset, w / 2, corner))
     }
     measure()
     const ro = new ResizeObserver(measure)
@@ -154,7 +155,7 @@ export function HoldToConfirm({
 
   const start = (pointer: number | 'key', x: number, key?: string) => {
     press.current = { t0: performance.now(), pointer, key }
-    setPath(outline(size.w, size.h, size.inset, x))
+    setPath(outline(size.w, size.h, size.inset, x, size.corner))
     shellRef.current?.setAttribute('data-held', '')
     run()
   }

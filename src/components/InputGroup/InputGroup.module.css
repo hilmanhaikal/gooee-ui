@@ -13,10 +13,11 @@
   color: var(--gooee-color-fg);
 }
 
-/* One border and one radius around the field and both cells. */
+/* One border and one radius around the field and both cells. --size-h is the height for a mouse; touch lifts --h to 44px. */
 .group {
-  --h: var(--gooee-hit-min);
-  --r: var(--gooee-radius-md);
+  --size-h: var(--gooee-control-h-md);
+  --h: var(--size-h);
+  --r: var(--gooee-radius-control);
   position: relative;
   display: flex;
   align-items: stretch;
@@ -29,11 +30,11 @@
     box-shadow var(--gooee-motion-base) var(--gooee-ease-morph);
 }
 
-.sm { --h: var(--gooee-control-h-sm); }
-.lg { --h: var(--gooee-control-h-lg); }
+.sm { --size-h: var(--gooee-control-h-sm); --r: var(--gooee-radius-control-sm); }
+.lg { --size-h: var(--gooee-control-h-lg); --r: var(--gooee-radius-control-lg); }
 
 @media (pointer: coarse) {
-  .group { min-height: max(var(--h), var(--gooee-hit-min)); }
+  .group { --h: max(var(--size-h), var(--gooee-hit-min)); }
 }
 
 @media (hover: hover) {

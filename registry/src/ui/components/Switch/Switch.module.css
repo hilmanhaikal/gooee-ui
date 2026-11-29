@@ -20,13 +20,15 @@
   --pad: var(--gooee-switch-pad, 3px);
   /* The thumb sits inside the line as well as the pad, so the gap round it is even: 1 + 3 = 4. */
   --thumb: calc(var(--h) - (var(--pad) + var(--gooee-line)) * 2);
+  --corner: var(--gooee-radius-control-sm);
+  --thumb-corner: max(0px, calc(var(--corner) - var(--pad) - var(--gooee-line)));
   position: relative;
   flex: none;
   width: var(--w);
   height: var(--h);
   padding: 0;
   border: var(--gooee-line) solid var(--gooee-color-border-strong);
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--corner);
   background: var(--gooee-color-surface);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -40,13 +42,13 @@
   content: "";
   position: absolute;
   inset: calc(var(--gooee-line) * -1);
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--corner);
   background: var(--gooee-color-accent);
-  clip-path: inset(var(--in) calc(var(--w) - var(--in) - var(--thumb)) var(--in) var(--in) round var(--gooee-radius-full));
+  clip-path: inset(var(--in) calc(var(--w) - var(--in) - var(--thumb)) var(--in) var(--in) round var(--thumb-corner));
   transition: clip-path var(--gooee-motion-base) var(--gooee-ease-morph);
 }
 
-.track[data-state="checked"]::before { clip-path: inset(0 round var(--gooee-radius-full)); }
+.track[data-state="checked"]::before { clip-path: inset(0 round var(--corner)); }
 
 /* While the thumb stretches across (Switch.tsx), the fill's edge rides on it. */
 .track[data-moving]::before { clip-path: var(--fill); transition: none; }
@@ -71,7 +73,7 @@
   left: var(--pad);
   width: var(--thumb);
   height: var(--thumb);
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--thumb-corner);
   background: var(--gooee-color-border-strong);
   /* Its move is played by Switch.tsx; CSS holds the end state. */
   transition: background-color var(--gooee-motion-base) var(--gooee-ease-morph);

@@ -125,6 +125,7 @@ export function ToastProvider({ children, max = 3, label = 'Notifications', labe
         data-slot="toast-viewport"
         // Toasts are not part of an open dialog, but tapping one should not close it.
         data-gooee-layer-ignore=""
+        data-expanded={expanded || undefined}
         aria-label={label}
         style={{ height, ['--front-h' as string]: `${frontHeight}px` }}
         onPointerEnter={(e) => e.pointerType === 'mouse' && setExpanded(true)}

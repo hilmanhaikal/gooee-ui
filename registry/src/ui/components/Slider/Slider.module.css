@@ -3,7 +3,6 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: var(--gooee-space-2);
   min-width: 0;
 }
 
@@ -31,6 +30,8 @@
 .trackWrap {
   --thumb: var(--gooee-control-box);
   position: relative;
+  /* A margin, not a gap: the always-present message area under the track then adds no space while it is empty. */
+  margin-block-start: var(--gooee-space-2);
   height: var(--gooee-hit-min);
   display: flex;
   align-items: center;

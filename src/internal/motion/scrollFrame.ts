@@ -103,7 +103,8 @@ function onResize() {
 }
 
 function start() {
-  window.addEventListener('scroll', wake, { passive: true })
+  // Capture hears every scroll box too, not only the page, so a part inside a scrolling panel moves.
+  window.addEventListener('scroll', wake, { passive: true, capture: true })
   window.addEventListener('resize', onResize)
   // Fonts, pictures or an opened panel can move things without a scroll.
   observer = new ResizeObserver(wake)
@@ -113,7 +114,7 @@ function start() {
 }
 
 function stop() {
-  window.removeEventListener('scroll', wake)
+  window.removeEventListener('scroll', wake, { capture: true })
   window.removeEventListener('resize', onResize)
   observer?.disconnect()
   observer = null

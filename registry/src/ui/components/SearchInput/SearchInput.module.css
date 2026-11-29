@@ -10,10 +10,12 @@
   place-items: center;
   width: var(--gooee-mini-button);
   height: var(--gooee-mini-button);
-  margin-right: calc(var(--gooee-space-2) * -1);
+  /* As far from the end as from the top, so the round button sits evenly. */
+  margin-right: calc((var(--h) - var(--gooee-mini-button)) / 2 - var(--field-pad));
   padding: 0;
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  /* Concentric with the field: its corner minus the even gap around the button. */
+  border-radius: max(0px, calc(var(--corner) - (var(--h) - var(--gooee-mini-button)) / 2));
   background: var(--gooee-color-surface-active);
   color: var(--gooee-color-fg);
   font-size: var(--gooee-icon-sm);

@@ -18,8 +18,9 @@
   align-self: flex-start;
   width: var(--gooee-number-input-w, 168px);
   max-width: 100%;
-  min-height: var(--gooee-hit-min);
-  /* The steppers sit 4px inside the line, so their hover fill never covers it. Both are pills, so the corners nest. */
+  --h: var(--gooee-control-h-md);
+  min-height: var(--h);
+  /* The steppers sit 4px inside the line, so their hover fill never covers it. Their corner is the field's less that gap, so the corners nest. */
   padding: var(--gooee-space-2);
   /* The line width lives in --edge, so the padding gives it back and the words stay put when it thickens. */
   --edge: var(--gooee-line);
@@ -31,6 +32,10 @@
   transition:
     outline-color var(--gooee-motion-fast) var(--gooee-ease-morph),
     box-shadow var(--gooee-motion-base) var(--gooee-ease-morph);
+}
+
+@media (pointer: coarse) {
+  .field { --h: max(var(--gooee-control-h-md), var(--gooee-hit-min)); }
 }
 
 @media (hover: hover) {
@@ -50,11 +55,11 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: calc(var(--gooee-hit-min) - var(--gooee-space-2) * 2);
-  height: calc(var(--gooee-hit-min) - var(--gooee-space-2) * 2);
+  width: calc(var(--h) - var(--gooee-space-2) * 2);
+  height: calc(var(--h) - var(--gooee-space-2) * 2);
   padding: 0;
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  border-radius: max(0px, calc(var(--gooee-radius-control) - var(--gooee-space-2)));
   background: transparent;
   color: var(--gooee-color-fg);
   font-size: var(--gooee-icon-md);
@@ -71,7 +76,7 @@
   .step:hover:not(:disabled) { background: var(--gooee-color-surface-hover); }
 }
 .step:active:not(:disabled) { transform: scale(var(--gooee-press-scale-strong)); transition-duration: var(--gooee-motion-instant); }
-/* The tap area reaches the field's edge (44px), and grows a little more while the press shrinks the button,
+/* The tap area reaches the field's edge, and grows a little more while the press shrinks the button,
    so a finger or mouse released at its edge still lands on it. */
 .step::after { content: ""; position: absolute; inset: calc(var(--gooee-space-2) * -1); }
 .step:active:not(:disabled)::after { inset: calc(var(--gooee-space-2) * -1 - 9%); }
@@ -107,7 +112,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: var(--gooee-text-md);
+  font-size: var(--gooee-text-input);
   font-weight: var(--gooee-weight-medium);
   pointer-events: none;
 }

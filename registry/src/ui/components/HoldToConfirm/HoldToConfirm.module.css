@@ -23,7 +23,7 @@
   max-width: 100%;
   height: var(--gooee-control-h-lg);
   overflow: hidden;
-  border-radius: calc(var(--gooee-control-h-lg) / 2);
+  border-radius: var(--gooee-radius-control-lg);
   background: var(--gooee-color-surface);
   box-shadow: inset 0 0 0 var(--gooee-line-thick) var(--gooee-color-border-strong);
   transition:
@@ -60,10 +60,11 @@
   height: 100%;
   padding: 0 var(--gooee-space-7);
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control-lg);
   background: transparent;
   color: var(--gooee-color-fg);
   font: inherit;
+  font-size: var(--gooee-text-sm);
   font-weight: var(--gooee-weight-medium);
   white-space: nowrap;
   cursor: pointer;

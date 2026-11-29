@@ -20,7 +20,7 @@
   display: inline-flex;
   gap: var(--gooee-space-1);
   padding: var(--gooee-space-1);
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control);
   background: var(--gooee-color-surface-sunken);
 }
 
@@ -32,7 +32,7 @@
   height: var(--gooee-control-h-sm);
   padding: 0 var(--gooee-space-4);
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  border-radius: max(0px, calc(var(--gooee-radius-control) - var(--gooee-space-1)));
   background: transparent;
   color: var(--gooee-color-fg-muted);
   font-size: var(--gooee-text-sm);
@@ -70,7 +70,7 @@
 .tabCount {
   min-width: var(--gooee-icon-lg);
   padding: 0 var(--gooee-space-2);
-  border-radius: var(--gooee-radius-full);
+  border-radius: max(0px, calc(var(--gooee-radius-control-sm) - var(--gooee-space-2)));
   background: var(--gooee-color-inverse);
   color: var(--gooee-color-inverse-fg);
   font-size: var(--gooee-text-xs);
@@ -82,7 +82,8 @@
 .panel {
   max-height: var(--gooee-notification-inbox-max-h, 420px);
   margin: 0 calc(var(--gooee-space-3) * -1);
-  overflow-y: auto;
+  /* Up and down only: a row's moving highlight must never make the list scroll sideways. */
+  overflow: hidden auto;
   overscroll-behavior: contain;
 }
 

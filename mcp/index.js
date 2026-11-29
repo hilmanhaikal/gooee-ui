@@ -18,6 +18,29 @@ try {
   process.exit(1)
 }
 
+// The app's framework, read once from the project the server runs in: gooee.json (written by init),
+// else a vue dependency in package.json, else React. A framework passed to a tool wins.
+function detectFramework() {
+  const read = (f) => {
+    try {
+      return JSON.parse(readFileSync(join(process.cwd(), f), 'utf8'))
+    } catch {
+      return null
+    }
+  }
+  const config = read('gooee.json')
+  if (config?.framework === 'vue' || config?.framework === 'react') return { framework: config.framework, from: 'gooee.json' }
+  const pkg = read('package.json')
+  const deps = { ...pkg?.dependencies, ...pkg?.devDependencies }
+  if (deps.vue && !deps.react) return { framework: 'vue', from: 'package.json' }
+  if (deps.react) return { framework: 'react', from: 'package.json' }
+  return { framework: 'react', from: 'the default' }
+}
+const detected = detectFramework()
+const FRAMEWORK = { type: 'string', enum: ['react', 'vue'], description: `The app's framework. Leave it out to use the project's: ${detected.framework} (from ${detected.from}).` }
+const pick = (framework) => (framework ? { framework, from: 'your request' } : detected)
+const using = ({ framework, from }) => `Using ${framework === 'vue' ? 'Vue' : 'React'} (from ${from}).`
+
 const KINDS = { components: 'component', blocks: 'block', templates: 'template', themes: 'theme' }
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
 const NAME = { type: 'string', minLength: 1, maxLength: 64, pattern: '^[A-Za-z0-9 _/-]+$', description: 'A name or id, such as Button, date-picker or blocks/Settings.' }
@@ -62,14 +85,22 @@ function notFound(raw) {
   return { ...text(`There is nothing called "${raw}".${hint} list_components shows every name.`), isError: true }
 }
 
-function describe(i) {
-  const lines = [`# ${i.name}`, '', i.description, '', `Install: \`${i.install}\``]
-  lines.push(`Import: \`import { ${i.exports.join(', ')} } from './ui/components/${i.name}'\` (from src/, the default folder)`)
-  if (i.vue.length) lines.push(`Vue: \`${i.install} --vue\`, then ${i.vue.map((v) => `\`import ${v} from './ui/components/${i.name}/${v}.vue'\``).join(', ')}`)
+function describe(i, fw) {
+  const vue = fw.framework === 'vue' && i.vue.length > 0
+  const lines = [using(fw), '', `# ${i.name}`, '', i.description, '']
+  if (vue) {
+    lines.push(`Install: \`${i.install} --vue\``, `Import, in <script setup lang="ts">: ${i.vue.map((v) => `\`import ${v} from './ui/components/${i.name}/${v}.vue'\``).join(', ')}`)
+  } else {
+    if (fw.framework === 'vue') lines.push(`${i.name} has no Vue version yet. These are the React steps.`)
+    lines.push(`Install: \`${i.install}\``, `Import: \`import { ${i.exports.join(', ')} } from './ui/components/${i.name}'\` (from src/, the default folder)`)
+    if (i.vue.length) lines.push(`Vue: \`${i.install} --vue\`, then ${i.vue.map((v) => `\`import ${v} from './ui/components/${i.name}/${v}.vue'\``).join(', ')}`)
+  }
   lines.push(`Docs: ${i.docs}`, '')
   if (i.a11y.length) lines.push('Accessibility:', ...i.a11y.map((a) => `- ${a}`), '')
+  if (vue) lines.push('The props are the same as React. In a Vue template, write them in kebab-case (labelPosition is label-position); the example shows how a value binds.', '')
   for (const p of i.props) lines.push(`## ${p.component} props`, '', p.table, '')
-  if (i.example) lines.push('Example:', '', '```tsx', i.example, '```')
+  if (vue && i.vueExample) lines.push('Example:', '', '```vue', i.vueExample, '```')
+  else if (i.example) lines.push('Example:', '', '```tsx', i.example, '```')
   return lines.join('\n')
 }
 
@@ -105,14 +136,14 @@ function createServer() {
     'get_component',
     {
       title: 'Get one Gooee UI component, block, template or theme',
-      description: 'Any component, block, template or theme by name (blocks/Settings picks a kind). For a free one: what it does, the install and import lines, accessibility notes, its props and an example. For Pro: one line and the docs link.',
-      inputSchema: fromJsonSchema({ type: 'object', properties: { name: NAME }, required: ['name'], additionalProperties: false }),
+      description: 'Any component, block, template or theme by name (blocks/Settings picks a kind). For a free one: what it does, the install and import lines, accessibility notes, its props and an example, for the project\'s framework (React or Vue). For Pro: one line and the docs link.',
+      inputSchema: fromJsonSchema({ type: 'object', properties: { name: NAME, framework: FRAMEWORK }, required: ['name'], additionalProperties: false }),
       annotations: READ_ONLY,
     },
-    async ({ name }) => {
+    async ({ name, framework }) => {
       const item = find(name)
       if (!item) return notFound(name)
-      return text(item.tier === 'pro' ? proNote(item) : describe(item))
+      return text(item.tier === 'pro' ? proNote(item) : describe(item, pick(framework)))
     },
   )
 
@@ -125,21 +156,22 @@ function createServer() {
         type: 'object',
         properties: {
           names: { type: 'array', items: NAME, minItems: 1, maxItems: 20, description: 'The components to add.' },
-          framework: { type: 'string', enum: ['react', 'vue'], description: 'The app\'s framework. Default: react.' },
+          framework: FRAMEWORK,
         },
         required: ['names'],
         additionalProperties: false,
       }),
       annotations: READ_ONLY,
     },
-    async ({ names, framework = 'react' }) => {
+    async ({ names, framework }) => {
+      const fw = pick(framework)
       const found = names.map((n) => [n, find(n)])
       const missing = found.find(([, i]) => !i)
       if (missing) return notFound(missing[0])
       const free = found.map(([, i]) => i).filter((i) => i.tier === 'free')
       const pro = found.map(([, i]) => i).filter((i) => i.tier === 'pro')
-      const lines = []
-      const vue = framework === 'vue'
+      const lines = [using(fw), '']
+      const vue = fw.framework === 'vue'
       if (free.length) {
         lines.push(
           'From the project folder:',

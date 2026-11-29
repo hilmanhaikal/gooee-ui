@@ -130,7 +130,7 @@
   height: var(--gooee-control-h-sm);
   padding: 0;
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control);
   background: transparent;
   color: var(--gooee-color-fg-muted);
   font-size: var(--gooee-icon-lg);
@@ -150,7 +150,7 @@
   text-wrap: pretty;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  overflow: hidden auto;
   overscroll-behavior: contain;
   padding: var(--gooee-space-3) var(--gooee-space-7) var(--gooee-space-7);
   color: var(--gooee-color-fg-muted);

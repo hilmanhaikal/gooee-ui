@@ -41,7 +41,7 @@ const rowEl = ref<HTMLElement | null>(null)
 const cancelEl = ref<HTMLButtonElement | null>(null)
 const runEl = ref<SVGPathElement | null>(null)
 const phase = ref<Phase>('idle')
-const size = ref({ w: 0, h: 0, inset: 1 })
+const size = ref({ w: 0, h: 0, inset: 1, corner: 0 })
 const path = ref('')
 const keep = ref(false)
 const said = ref('')
@@ -61,8 +61,9 @@ onMounted(() => {
     const w = main.offsetWidth
     const h = main.offsetHeight
     const inset = parseFloat(getComputedStyle(root).getPropertyValue('--gooee-hold-to-confirm-stroke')) / 2 || 1
-    size.value = { w, h, inset }
-    path.value = outline(w, h, inset, w / 2)
+    const corner = parseFloat(getComputedStyle(main).borderTopLeftRadius) || 0
+    size.value = { w, h, inset, corner }
+    path.value = outline(w, h, inset, w / 2, corner)
   }
   measure()
   ro = new ResizeObserver(measure)
@@ -148,7 +149,7 @@ onBeforeUnmount(() => {
 
 const start = (pointer: number | 'key', x: number, key?: string) => {
   press = { t0: performance.now(), pointer, key }
-  path.value = outline(size.value.w, size.value.h, size.value.inset, x)
+  path.value = outline(size.value.w, size.value.h, size.value.inset, x, size.value.corner)
   shellEl.value?.setAttribute('data-held', '')
   run()
 }

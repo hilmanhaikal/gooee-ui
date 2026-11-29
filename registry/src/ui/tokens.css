@@ -94,13 +94,13 @@
   --gooee-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --gooee-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   /* The golden scale: every second step is x1.618 (13, 21, 34, 55 run on Fibonacci). xs and lg are kept
-     as names: xs is the caption size, and a large control keeps body-size words and gains room instead. */
+     as names: xs is the caption size, and lg is body size. Words on a control use sm at every size. */
   --gooee-text-xs: 13px;
   --gooee-text-sm: 13px;
   --gooee-text-md: 16px;
   /* Text typed into a field. On a touch screen it is at least 16px, or iPhone Safari zooms
      the page in when the field is tapped. */
-  --gooee-text-input: var(--gooee-text-md);
+  --gooee-text-input: var(--gooee-text-sm);
   --gooee-text-lg: 16px;
   --gooee-text-xl: 21px;
   --gooee-text-2xl: 26px;
@@ -147,8 +147,8 @@
   --gooee-line-thick: 2px;
   --gooee-hit-min: 44px;
   --gooee-control-h-sm: 32px;
-  --gooee-control-h-md: 40px;
-  --gooee-control-h-lg: 48px;
+  --gooee-control-h-md: 36px;
+  --gooee-control-h-lg: 44px;
   /* A control's side padding is its height divided by the golden ratio, on the 4px grid: 20, 24, 28. */
   --gooee-control-pad-sm: 20px;
   --gooee-control-pad-md: 24px;
@@ -207,7 +207,7 @@
   --gooee-radius-md: 12px;
   --gooee-radius-panel: 20px;
   --gooee-radius-sheet: 32px;
-  --gooee-radius-control: 999px;
+  --gooee-radius-control: var(--gooee-radius-md);
   --gooee-radius-full: 999px;
 
   /* Shadows */
@@ -285,6 +285,14 @@
   --gooee-z-tooltip: 300;
 
   color-scheme: light;
+}
+
+/* Corners grow with the control: small 10, default 12, large 16. Worked out on every theme scope,
+   so a wrapper that sets --gooee-radius-control (a pill) moves all three. */
+:root,
+[data-theme] {
+  --gooee-radius-control-sm: calc(var(--gooee-radius-control) - var(--gooee-space-1));
+  --gooee-radius-control-lg: calc(var(--gooee-radius-control) + var(--gooee-space-2));
 }
 
 @media (pointer: coarse) {

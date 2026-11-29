@@ -48,4 +48,11 @@ svg {
 :focus:not(:focus-visible) {
   outline: none;
 }
+
+/* No colour fades during the theme reveal, or they all run at once and it stutters. */
+:root[data-gooee-theme-switch] *,
+:root[data-gooee-theme-switch] *::before,
+:root[data-gooee-theme-switch] *::after {
+  transition: none !important;
+}
 }

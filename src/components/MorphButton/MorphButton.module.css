@@ -30,7 +30,7 @@
   position: absolute;
   inset: var(--t) var(--r) var(--b) var(--l);
   border: var(--gooee-line) solid var(--gooee-color-border);
-  border-radius: var(--pill);
+  border-radius: min(var(--pill), var(--gooee-radius-control));
   background: var(--gooee-color-surface);
   box-shadow: var(--gooee-shadow-1);
   transition:
@@ -41,7 +41,7 @@
 
 .content {
   position: relative;
-  clip-path: inset(var(--t) var(--r) var(--b) var(--l) round var(--pill));
+  clip-path: inset(var(--t) var(--r) var(--b) var(--l) round min(var(--pill), var(--gooee-radius-control)));
   transition: clip-path var(--gooee-motion-morph-out) var(--gooee-ease-morph);
 }
 
@@ -74,7 +74,7 @@
   height: var(--gooee-control-h-lg);
   padding: 0 var(--gooee-space-6);
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control);
   background: transparent;
   color: var(--gooee-color-fg);
   font: inherit;
@@ -131,7 +131,7 @@
   height: var(--gooee-control-h-sm);
   padding: 0;
   border: 0;
-  border-radius: var(--gooee-radius-full);
+  border-radius: var(--gooee-radius-control);
   background: transparent;
   color: var(--gooee-color-fg-muted);
   cursor: pointer;

@@ -2,6 +2,54 @@
 
 What changed in Gooee UI for people who use it: components, blocks, templates, themes, tokens and the `npx gooee add` command. Newest first.
 
+## 1.8.0 · November 2026
+
+Controls get soft corners instead of pills and a calmer size scale, a new Pro ReflectionCard, and fixes to hover, scrolling and focus.
+
+### Added
+
+- ReflectionCard (Pro): a Card with a soft band of light that follows the mouse and settles back when it leaves. It stays still on touch screens and with reduced motion. `strength` is `soft`, `default` or `strong`.
+- Tokens: `--gooee-radius-control-sm` and `--gooee-radius-control-lg`, the small and large control corners. They follow `--gooee-radius-control`, so one token still sets every control.
+- Navbar: `--gooee-navbar-top` sets where a sticky bar pins, for apps with a fixed header above it. With `float`, the bar now also morphs inside a scrolling panel, not only on the page.
+- TableOfContents: groups. A group opens by itself while you read its sub-sections and closes when you leave them.
+- CommandPalette: it opens from the button that opened it and closes back into it.
+- MCP server: it reads `gooee.json` (or `package.json`) to know if the project is React or Vue, and says which one it used. `get_component` takes `framework`; a Vue project gets the Vue install line, imports and a Vue example. Your editor can still ask for either.
+
+### Changed
+
+- Controls are no longer pills by default. Buttons, fields, segmented controls, tags and menus have a soft corner that grows with their size: 10px small, 12px default, 16px large, with every inner part's corner fitting inside. Icon-only buttons are rounded squares. For pills, set `--gooee-radius-control: var(--gooee-radius-full)`.
+- Sizes: the default control is 36px tall (was 40) and the large one 44px (was 48). Control text is 13px. Fields are 36px with a mouse and 44px on touch screens.
+- Switch and HoldToConfirm follow the control corner too, and so do their moving shapes, so nothing changes shape halfway through a move.
+- On touch screens, SegmentedControl keeps its size and gets an invisible 44px tap area, as Button already did.
+- Fab: a lifted look, and the label is 13px.
+- BottomTabBar: the dock's action button is exactly as tall as the dock and shares its corner, and the badge sits on the icon's corner instead of over it.
+
+### Removed
+
+- BottomTabBar: `shrinkOnScroll`. A dock that shrinks while you scroll made the tabs harder to reach. If you used it, remove the prop; the dock stays full size.
+
+### Fixed
+
+- Toast: hovering the edge of a stack no longer makes it fold and unfold in a loop, and the toasts behind no longer show as empty boxes.
+- WeekSchedule: hovering the edge of an event no longer makes it flicker, and short events now get their full 44px tap area.
+- Menus, option lists, dialogs, drawers, sheets, chat threads, NotificationInbox and other parts that scroll up and down no longer scroll sideways with a trackpad.
+- Slider: no extra space under the track, so buttons beside it line up with the track (as in ImageCropper).
+- SearchInput: the clear button's corner fits inside the field's.
+- NumberInput: the number keeps its size when you start typing.
+- SegmentedControl: a label is shortened with "…" only when the control is too narrow, so "Code" no longer shows as "Co…".
+- Breadcrumb: links are 44px tall on touch screens, and the "…" button shows a hover fill.
+- ScrollTone: scrolling no longer restyles the whole page on every frame.
+- Theme switch: colours no longer fade one by one during the switch, so it is smooth, and it starts faster.
+
+### Docs
+
+- A new homepage: the parts as a grid of glyphs behind the headline, blocks and templates with fresh pictures, a two-step "Copy it in", and a pricing section with the Pro side as a live ReflectionCard.
+- Every part page has a React and a Vue address (`/vue/<part>`), and the framework choice sits in the page outline.
+- Search opens as the library's own CommandPalette. The sidebar has a filter and an All, Free and Pro choice.
+- A new logo and favicons, and a glyph for every part.
+- Demos stay still until you use them; the cursor that played them by itself is gone.
+- A new error page that finds the page you meant, and a footer that ends each page: the full one where there is no sidebar, a compact one in docs pages.
+
 ## 1.7.0 · November 2026
 
 Every block and template is now a real product, Sparkline can be scrubbed, and a round of fixes to fields, menus and focus.

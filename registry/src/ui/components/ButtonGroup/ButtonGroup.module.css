@@ -38,14 +38,14 @@
 
 .horizontal.horizontal > :first-child,
 .horizontal.horizontal > [data-row-start] {
-  border-start-start-radius: var(--gooee-radius-control);
-  border-end-start-radius: var(--gooee-radius-control);
+  border-start-start-radius: var(--corner, var(--gooee-radius-control));
+  border-end-start-radius: var(--corner, var(--gooee-radius-control));
 }
 
 .horizontal.horizontal > :last-child,
 .horizontal.horizontal > [data-row-end] {
-  border-start-end-radius: var(--gooee-radius-control);
-  border-end-end-radius: var(--gooee-radius-control);
+  border-start-end-radius: var(--corner, var(--gooee-radius-control));
+  border-end-end-radius: var(--corner, var(--gooee-radius-control));
 }
 
 .vertical.vertical > :first-child {

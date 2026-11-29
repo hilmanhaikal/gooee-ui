@@ -141,7 +141,7 @@
   top: calc(var(--base) + var(--gooee-space-7));
   padding: 0 calc(var(--gooee-space-3) - var(--gooee-line));
   border: var(--gooee-line) solid var(--gooee-color-border-strong);
-  border-radius: var(--gooee-radius-full);
+  border-radius: max(0px, calc(var(--gooee-radius-control-sm) - var(--gooee-space-2)));
   background: var(--gooee-color-surface);
   font-size: var(--gooee-text-xs);
   line-height: var(--gooee-leading-snug);

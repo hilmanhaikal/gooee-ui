@@ -31,26 +31,33 @@
 
 /* Plain native controls inside get the library's field look, so a bare <input> or <select> fits in. */
 .control > :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
-  min-height: var(--gooee-hit-min);
+  min-height: var(--gooee-control-h-md);
   /* The line's width lives in --edge, so the padding takes it back and the words never move when it thickens. */
   --edge: var(--gooee-line);
   padding: calc(var(--gooee-space-3) - var(--edge)) calc(var(--gooee-space-5) - var(--edge));
   border: var(--edge) solid var(--gooee-color-border-strong);
   border-radius: var(--gooee-radius-md);
   background: var(--gooee-color-surface);
-  font-size: var(--gooee-text-md);
+  font-size: var(--gooee-text-input);
   transition:
     border-color var(--gooee-motion-fast) var(--gooee-ease-morph),
     box-shadow var(--gooee-motion-base) var(--gooee-ease-morph);
 }
 
-/* Safari draws a native select at its own height and ignores the 44px; without its native look it takes
+/* One line high, so the height alone sets the box: the text centres in it. */
+.control > :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select:not([multiple])) { padding-block: 0; }
+
+@media (pointer: coarse) {
+  .control > :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { min-height: var(--gooee-hit-min); }
+}
+
+/* Safari draws a native select at its own height and ignores the min height; without its native look it takes
    the field's size. The arrow is the library's chevron, drawn as two thin strokes in the muted ink. */
 .control > select:not([multiple]) {
   --arrow: calc(var(--gooee-space-2) + var(--gooee-line));
   --stroke: calc(var(--gooee-line) * 1.5);
   appearance: none;
-  /* Room for the chevron, the line included: 44px, a whole number of grid steps. */
+  /* Room for the chevron, the line included: a whole number of grid steps. */
   padding-inline-end: calc(var(--gooee-hit-min) - var(--edge));
   background-image:
     linear-gradient(45deg, transparent calc(50% - var(--stroke) / 2), var(--gooee-color-fg-muted) calc(50% - var(--stroke) / 2) calc(50% + var(--stroke) / 2), transparent calc(50% + var(--stroke) / 2)),
