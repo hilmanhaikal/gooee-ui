@@ -2,6 +2,29 @@
 
 What changed in Gooee UI for people who use it: components, blocks, templates, themes, tokens and the `npx gooee add` command. Newest first.
 
+## 1.9.0 · November 2026
+
+A new Pro DeviceFrame with a glass bezel that morphs between phone, tablet and desktop, block pages laid out like part pages, and a calmer Accordion.
+
+### Added
+
+- DeviceFrame (Pro): shows a real screen on a page, in a glass bezel with a band of light that follows the mouse. `device` is `phone`, `tablet` or `desktop`, and `orientation` turns it to landscape. When either changes, the frame's edges and corners move to the new size and the page inside reflows as they go. The screen scrolls on its own, keeps fixed bars on the screen, and an iframe inside fills it. `scale` draws the whole frame smaller. It stays still on touch screens and with reduced motion, and turns solid when transparency is reduced.
+
+### Changed
+
+- Accordion: hovering a row no longer fills it with grey. The chevron turns full ink instead, so the rows stay clean between their lines.
+
+### Fixed
+
+- Dashboard block: on a phone, Send to distributor stays above the content that scrolls under it.
+
+### Docs
+
+- Block and template pages follow the part pages: a short header, the preview, Installation, Built from (the parts each block uses), Examples, Accessibility and Related, with the page outline beside them.
+- The block preview shows each screen in a DeviceFrame, sized to fit the window. Phone and Desktop morph into each other, and Open shows the live block at full size.
+- The preview's toolbar stays in view while you scroll through the preview.
+- A Pro part's Code view fits its one locked row instead of an empty box.
+
 ## 1.8.0 · November 2026
 
 Controls get soft corners instead of pills and a calmer size scale, a new Pro ReflectionCard, and fixes to hover, scrolling and focus.

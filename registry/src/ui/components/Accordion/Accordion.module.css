@@ -34,11 +34,10 @@
   font-weight: var(--gooee-weight-medium);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--gooee-motion-fast) var(--gooee-ease-morph);
 }
 
 @media (hover: hover) {
-  .trigger:hover:not(:disabled) { background: var(--gooee-color-surface-hover); }
+  .trigger:hover:not(:disabled) .chevron { color: var(--gooee-color-fg); }
 }
 .trigger:disabled { opacity: var(--gooee-disabled-opacity); cursor: not-allowed; }
 
@@ -57,7 +56,7 @@
   width: var(--gooee-icon-md);
   height: var(--gooee-icon-md);
   color: var(--gooee-color-fg-muted);
-  transition: transform var(--gooee-motion-slow) var(--gooee-ease-morph);
+  transition: transform var(--gooee-motion-slow) var(--gooee-ease-morph), color var(--gooee-motion-fast) var(--gooee-ease-morph);
 }
 
 .item[data-state='open'] .chevron { transform: rotate(180deg); }
