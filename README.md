@@ -1,17 +1,26 @@
 # Gooee UI
 
-React and Vue components where every part grows from the spot you touch. A button becomes its panel, a pill becomes a card, a card becomes its page: the edges move and the words stay still. Black, white and grey with one blue accent, and copied into your app so the code is yours.
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hilmanhaikal/gooee-ui/main/.github/assets/home-dark-0.37.png">
-  <img alt="The Gooee UI homepage: the line 'Every part grows from the spot you touch.', with Gooee, the mascot, as the o in grows, beside a Get started button that has poured open into a card with three ways to start." src="https://raw.githubusercontent.com/hilmanhaikal/gooee-ui/main/.github/assets/home-light-0.37.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hilmanhaikal/gooee-ui/main/.github/assets/banner-dark.png">
+  <img alt="Gooee UI: Parts that move like liquid. The name and logo in the middle of a grid of part drawings, one for each component." src="https://raw.githubusercontent.com/hilmanhaikal/gooee-ui/main/.github/assets/banner-light.png">
 </picture>
+
+React and Vue components where every part grows from the spot you touch. A button becomes its panel, a pill becomes a card, a card becomes its page: the edges move and the words stay still. Black, white and grey with one blue accent, and copied into your app so the code is yours.
 
 **[Docs](https://gooee.dev)** · [Installation](https://gooee.dev/installation) · [Components](https://gooee.dev/components) · [What's new](https://gooee.dev/changelog)
 
 Every part opens and closes on one fluid curve, from where you tapped. Dialogs, menus, tooltips and sheets grow out of their trigger and fold back into it. Plus the everyday parts every app needs: buttons, inputs, tables, forms and many more.
 
 Meet [Gooee](https://gooee.dev/gooee), the mascot: a drop of the same goo the parts are made of.
+
+## Showcase
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hilmanhaikal/gooee-ui/main/.github/assets/showcase-dark.webp">
+  <img alt="A grid of part drawings where six parts play live: a Dialog grows out of its button and folds back, a DeviceFrame morphs from phone to tablet to desktop, a SegmentedControl highlight flows from Day to Month, a Sparkline is scrubbed along its line, a HoldToConfirm button is held until it reads Deleted, and a Switch turns Wi-Fi on and off." src="https://raw.githubusercontent.com/hilmanhaikal/gooee-ui/main/.github/assets/showcase-light.webp">
+</picture>
+
+Recorded live: [Dialog](https://gooee.dev/dialog), [DeviceFrame](https://gooee.dev/device-frame) (Pro), [SegmentedControl](https://gooee.dev/segmented-control), [Sparkline](https://gooee.dev/sparkline), [HoldToConfirm](https://gooee.dev/hold-to-confirm) and [Switch](https://gooee.dev/switch). Every part has its live demo on [gooee.dev](https://gooee.dev/components).
 
 ## Install
 
