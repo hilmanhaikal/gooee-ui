@@ -5,7 +5,7 @@
   <img alt="Gooee UI: Parts that move like liquid. The name and logo in the middle of a grid of part drawings, one for each component." src="https://raw.githubusercontent.com/hilmanhaikal/gooee-ui/main/.github/assets/banner-light.png">
 </picture>
 
-React and Vue components where every part grows from the spot you touch. A button becomes its panel, a pill becomes a card, a card becomes its page: the edges move and the words stay still. Black, white and grey with one blue accent, and copied into your app so the code is yours.
+React and Vue components that move like liquid. A button pours open into its panel, a pill grows into a card, a card into its page: the edges move and the words stay still. Black, white and grey with one blue accent, and copied into your app so the code is yours.
 
 **[Docs](https://gooee.dev)** · [Installation](https://gooee.dev/installation) · [Components](https://gooee.dev/components) · [What's new](https://gooee.dev/changelog)
 
