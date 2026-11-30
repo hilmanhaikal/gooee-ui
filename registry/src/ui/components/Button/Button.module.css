@@ -154,9 +154,12 @@
 
 .content { max-width: 100%; }
 
-/* Clip only the x axis: line-height is 1, so hiding y would cut descenders. */
+/* line-height is 1, so descenders hang below the box. iOS Safari clips them even with only the x axis
+   clipped, so the padding gives them room and the margin takes it back. */
 .label {
   min-width: 0;
+  padding-block: 0.2em;
+  margin-block: -0.2em;
   overflow-x: clip;
   text-overflow: ellipsis;
 }

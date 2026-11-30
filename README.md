@@ -59,10 +59,16 @@ Using Next.js, React Router or Nuxt? The [installation guide](https://gooee.dev/
 
 ### With the shadcn CLI
 
-The free components are also a shadcn registry, so the shadcn CLI can add them. No Tailwind and no `components.json` are needed:
+The free components are also a shadcn registry, `@gooee`, so the shadcn CLI can add them. No Tailwind is needed:
 
 ```sh
-npx shadcn@latest add hilmanhaikal/gooee-ui/button
+npx shadcn@latest add @gooee/button
+```
+
+If your shadcn CLI does not know `@gooee` yet, add it once to `components.json`: `"registries": { "@gooee": "https://r.gooee.dev/{name}.json" }`. Or use the full address, which needs no setup at all:
+
+```sh
+npx shadcn@latest add https://r.gooee.dev/button.json
 ```
 
 It writes the same files as `npx gooee add button`, into `src/ui`, with `tokens.css`, `base.css` and `gooee.json`. So `npx gooee diff` and `update` work on them later. Import the two style files once, as above. (`--dry-run` asks for a `components.json`; a real `add` does not.)

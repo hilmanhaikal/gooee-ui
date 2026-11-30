@@ -2,6 +2,13 @@
 
 What changed in Gooee UI for people who use it: components, blocks, templates, themes, tokens and the `npx gooee add` command. Newest first.
 
+## Unreleased
+
+### Fixed
+
+- Button: on iPhone Safari, letters that hang below the line, like the g in "Save changes", are no longer cut off.
+- Calendar: on iPhone Safari, the range band now lines up with the days instead of sitting half a row lower.
+
 ## 1.9.0 · November 2026
 
 A new Pro DeviceFrame with a glass bezel that morphs between phone, tablet and desktop, block pages laid out like part pages, and a calmer Accordion.
