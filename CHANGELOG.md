@@ -2,7 +2,9 @@
 
 What changed in Gooee UI for people who use it: components, blocks, templates, themes, tokens and the `npx gooee add` command. Newest first.
 
-## Unreleased
+## 1.9.1 · December 2026
+
+Two fixes for iPhone Safari.
 
 ### Fixed
 
